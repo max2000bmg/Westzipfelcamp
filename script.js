@@ -435,7 +435,7 @@ trackClick("stellplatzfuehrer")
    NEUJAHR 2027 POPUP
 ================================================== */
 
-(() => {
+;(() => {
 
   const popup = document.getElementById("newyearPopup");
 
