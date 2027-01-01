@@ -648,5 +648,45 @@ Recht auf Berichtigung, Sperrung oder Löschung dieser Daten.
   </div>
 
 </dialog>
+  <script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  const popup = document.getElementById("newyearPopup");
+
+  if (!popup) {
+    console.error("Neujahrs-Popup nicht gefunden");
+    return;
+  }
+
+  const now = new Date();
+  const endDate = new Date("2027-04-01T00:00:00+02:00");
+
+  if (now >= endDate) return;
+
+  setTimeout(function () {
+    popup.showModal();
+  }, 500);
+
+  function closePopup() {
+    popup.close();
+  }
+
+  document.getElementById("newyearClose")
+    ?.addEventListener("click", closePopup);
+
+  document.getElementById("newyearContinue")
+    ?.addEventListener("click", closePopup);
+
+  document.getElementById("newyearInquiry")
+    ?.addEventListener("click", closePopup);
+
+  popup.addEventListener("click", function (event) {
+    if (event.target === popup) {
+      closePopup();
+    }
+  });
+
+});
+</script>
 </body>
 </html>
