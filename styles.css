@@ -2062,3 +2062,178 @@ textarea{
   }
 
 }
+/* ==================================================
+   NEUJAHR 2027 POPUP
+================================================== */
+
+.newyear-popup{
+  width:min(420px, 92vw);
+  max-height:94vh;
+  max-height:94dvh;
+
+  padding:0;
+  margin:auto;
+
+  border:0;
+  border-radius:22px;
+
+  background:#fff;
+
+  overflow-y:auto;
+
+  box-shadow:0 25px 90px rgba(0,0,0,.35);
+}
+
+.newyear-popup[open]{
+  animation:newyearFadeIn .35s ease both;
+}
+
+.newyear-popup::backdrop{
+  background:rgba(2,6,23,.65);
+
+  backdrop-filter:blur(5px);
+  -webkit-backdrop-filter:blur(5px);
+}
+
+.newyear-popup__inner{
+  position:relative;
+}
+
+.newyear-popup img{
+  display:block;
+
+  width:100%;
+  height:auto;
+
+  max-height:72vh;
+  max-height:72dvh;
+
+  object-fit:contain;
+
+  background:#0b1220;
+}
+
+
+/* Schließen-Button */
+
+.newyear-popup__close{
+  position:absolute;
+
+  top:12px;
+  right:12px;
+
+  z-index:2;
+
+  width:38px;
+  height:38px;
+
+  display:grid;
+  place-items:center;
+
+  border:1px solid rgba(255,255,255,.25);
+  border-radius:50%;
+
+  background:rgba(0,0,0,.65);
+  color:#fff;
+
+  font-size:17px;
+
+  cursor:pointer;
+
+  backdrop-filter:blur(8px);
+}
+
+.newyear-popup__close:hover{
+  background:rgba(0,0,0,.9);
+}
+
+
+/* Buttons unter dem Bild */
+
+.newyear-popup__actions{
+  display:flex;
+  flex-direction:column;
+
+  gap:10px;
+
+  padding:16px;
+
+  text-align:center;
+}
+
+.newyear-popup__actions .btn{
+  width:100%;
+}
+
+.newyear-popup__continue{
+  padding:5px;
+
+  border:0;
+  background:transparent;
+
+  color:var(--muted);
+
+  font:inherit;
+  font-size:12px;
+  font-weight:700;
+
+  cursor:pointer;
+}
+
+.newyear-popup__continue:hover{
+  text-decoration:underline;
+}
+
+
+/* Animation */
+
+@keyframes newyearFadeIn{
+  from{
+    opacity:0;
+    transform:translateY(15px) scale(.96);
+  }
+
+  to{
+    opacity:1;
+    transform:translateY(0) scale(1);
+  }
+}
+
+
+/* Hintergrundscrollen verhindern */
+
+body:has(.newyear-popup[open]){
+  overflow:hidden;
+}
+
+
+/* Smartphone */
+
+@media(max-width:520px){
+
+  .newyear-popup{
+    width:min(380px,92vw);
+    border-radius:18px;
+  }
+
+  .newyear-popup__actions{
+    padding:12px;
+  }
+
+  .newyear-popup__close{
+    width:34px;
+    height:34px;
+
+    top:8px;
+    right:8px;
+  }
+
+}
+
+@media(prefers-reduced-motion:reduce){
+
+  .newyear-popup[open]{
+    animation:none;
+  }
+
+}
